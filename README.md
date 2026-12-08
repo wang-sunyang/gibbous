@@ -6,7 +6,7 @@
 
 <p align="center"><em>From the lunar phase waxing gibbous: almost full, never full.</em></p>
 
-<p align="center"><sub>[简体中文](README.zh-CN.md) &nbsp;·&nbsp; **English**</sub></p>
+<p align="center"><sub><a href="README.zh-CN.md">简体中文</a> &nbsp;·&nbsp; <strong>English</strong></sub></p>
 
 > **Almost is the point.**
 
