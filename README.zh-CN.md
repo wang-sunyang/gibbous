@@ -6,7 +6,7 @@
 
 <p align="center"><em>取自月相 waxing gibbous：almost full, never full.</em></p>
 
-<p align="center"><sub>**简体中文** &nbsp;·&nbsp; [English](README.md)</sub></p>
+<p align="center"><sub><strong>简体中文</strong> &nbsp;·&nbsp; <a href="README.md">English</a></sub></p>
 
 > **差一点，才是几望。**
 
