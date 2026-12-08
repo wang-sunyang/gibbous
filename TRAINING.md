@@ -14,7 +14,6 @@
 | 划分 | train 1,003,854 / val 111,540 |
 | 模型 | 4 层 / 4 头 / 64 维 / 上下文 64 |
 | 参数量 | 0.21M（54 个张量） |
-| 硬件 | 1 核 CPU |
 | 优化器 | AdamW + cosine 衰减，batch size 16 |
 
 ---
@@ -217,7 +216,7 @@ python3 sample.py --start 初九
 | 起点 val_loss | 3.6802 |
 | **终点 val_loss** | **1.6842**（step 10000，全程最低） |
 | train_loss | 2.16 → 1.45 |
-| 耗时 | 16.6 分钟（1 核 CPU） |
+| 耗时 | 16.6 分钟 |
 | checkpoint | 20 份（每 500 步，按步编号不覆盖，本地留档） |
 
 **过拟合判据核验**：真反弹 = 连续 3 个 eval 点抬升 + train 还在降。
@@ -304,7 +303,7 @@ BPE + 扩容确实让 loss 下降、生成改善，但代价是**参数量涨 12
 
 ### 语料来源
 
-老板在本机从维基文库逐幕「打印为 PDF」搬回朱生豪译《仲夏夜之梦》全五幕，
+朱生豪译《仲夏夜之梦》全五幕由维基文库逐幕转录为 PDF 取得，
 pdftotext 提取 + `clean_zhushaowen.py` 清洗，得 `data/input_baihua.txt`（**28153 中文字，繁体白话**）。
 版权干净（朱生豪 1944 年逝世，1994 年公版）。来源详见 `data/corpus_raw/SOURCES.md`。
 
@@ -327,7 +326,7 @@ N=20 的 val_loss 3.98（N=8 是 5.66），白话占比过半后学习也更稳�
 
 - 英文 prompt（`\n`）也开始吐白话中文——英文侧被挤压
 - `乾坤` prompt 仍混英文（`ast your shall word`）——中英串味未根治
-- 只有一部剧 2.8 万字，重复 20 次 = 模型背熟但词汇多样性差（老板说的「聊胜于无」很准确）
+- 只有一部剧 2.8 万字，重复 20 次 = 模型背熟但词汇多样性差（聊胜于无）
 
 ### 结论
 
@@ -402,7 +401,7 @@ python3 prompt_scaffold.py --start 乾坤 --out report.md
 
 ### 语料来源
 
-老板从 sacred-texts.com 逐页存 `.mht`（88 页：64 卦 + 附录 + 章节），
+理雅各英译易经由 sacred-texts.com 逐页存为 `.mht`（88 页：64 卦 + 附录 + 章节），
 打包 `英译易经.zip` 上传资料库。`extract_yijing_en.py` 提取正文，得
 `data/input_en_yijing.txt`：**235992 字符 / 41824 英文词 / 3837 唯一词**。
 版权干净（Legge 1899 年译本，公版）。来源详见 `data/corpus_raw/SOURCES.md`。
