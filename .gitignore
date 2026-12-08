@@ -1,0 +1,49 @@
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 原始训练日志（含本地环境路径，提纯版见 TRAINING.md）
+*.output
+logs/
+
+# 训练中途产物（正式产物见 gibbous-0.1-qian.npz，按需提交）
+*.npz.tmp
+checkpoint_*.npz
+
+# 长训实验产物（按步 checkpoint 体积大、日志提纯版写进 TRAINING.md）
+checkpoints/
+checkpoints_bpe/
+syntax_curve.csv
+gibbous-bpe-*.npz
+long_train_log.csv
+long_train_samples.md
+# 脚手架生成的报告（可随时重新生成）
+SCAFFOLD_REPORT.md
+gibbous-0.1-qian-long.npz
+# BPE 实验权重（非默认）与权重存档（体积大，本地留档）
+gibbous-bpe-*.npz
+# 白话/英译易经实验权重（非默认）
+baihua_r*.npz
+yijing_en_r*.npz
+
+# 原始语料抓取中间产物（体积大，成品见 data/input_baihua.txt）
+data/corpus_raw/*.pdf
+data/corpus_raw/*.txt
+data/corpus_raw/*.zip
+data/corpus_raw/yijing_en_pages/
+data/corpus_raw/zhushaowen_pdf/
+data/corpus_raw/zhushaowen_pages/
+data/corpus_raw/testpage.png
+archive/
+
+# 本地笔记（记忆模块，隐私边界：绝不进仓库）
+notes/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+*.swp
