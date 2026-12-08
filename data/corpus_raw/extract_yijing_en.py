@@ -1,4 +1,4 @@
-"""从老板上传的 .mht（Blink 网页存档）批量提取理雅各英译易经正文。
+"""从 .mht（Blink 网页存档）批量提取理雅各英译易经正文。
 
 输入：yijing_en_pages/*.mht（88 个文件，sacred-texts.com 逐页存档）
 输出：input_en_yijing.txt（英文语料，约几十万字）

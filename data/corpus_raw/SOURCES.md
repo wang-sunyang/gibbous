@@ -3,7 +3,7 @@
 ## 朱生豪《仲夏夜之梦》白话中文
 
 - **来源**：维基文库 `莎士比亞戲劇全集 (朱生豪)/仲夏夜之夢`，五幕全部
-- **获取方式**：老板在本机用浏览器逐幕「打印为 PDF」，打包为 `莎翁.zip` 上传
+- **获取方式**：浏览器逐幕「打印为 PDF」后汇总
 - **版权**：公版（朱生豪 1944 年逝世，中国作者终身+50 年，1994 年底到期）
 - **文本处理**：pdftotext 提取 → `clean_zhushaowen.py` 清洗（去网页导航/注释/硬换行）
 - **成品**：`zhushaowen_midsummer.txt`，28153 中文字，繁体白话
@@ -19,8 +19,7 @@
 ## 理雅各英译《易经》（James Legge, 1899）
 
 - **来源**：sacred-texts.com `The I Ching`（Sacred Books of the East vol. 16, 1899）
-- **获取方式**：老板在本机用浏览器逐页存为 `.mht`（Blink 网页存档），
-  88 页打包为 `英译易经.zip` 上传至资料库（node: k9tWhcgKCBI8xG5bV6y5iR）
+- **获取方式**：浏览器逐页存为 `.mht`（Blink 网页存档），共 88 页
 - **版权**：公版（Legge 1897 年逝世，译本 1899 年出版）
 - **文本处理**：`extract_yijing_en.py` 从 .mht 提取正文（BeautifulSoup +
   全大写 HEXAGRAM 标题定位 + 去导航/广告）
