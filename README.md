@@ -107,30 +107,30 @@ gibbous/
 └── README.md
 ---
 ## 训练结果
-在 1 核 CPU 上训练 3000 步（中英混合语料，中文过采样 8 倍）。交叉熵 loss 从 **7.64** 降到 **3.58**（词表 2081，随机初始 ln(2081)≈7.64）。完整曲线与生成样本见 [TRAINING.md](TRAINING.md)。
+在 1 核 CPU 上训练 10000 步（先 3000 步 + 续训 7000 步，中英混合语料，中文过采样 8 倍）。交叉熵 loss 从 **7.64** 降到 **1.68**（词表 2081，随机初始 ln(2081)≈7.64）。完整曲线与生成样本见 [TRAINING.md](TRAINING.md)。
 | 指标 | 值 |
 |---|---|
 | 参数量 | 0.47M |
-| val_loss | 7.64 → **3.58**（全程无过拟合反弹） |
-| 英文非乱码率 | 80.0%（门槛 ≥ 60%） |
-| 中文字符占比 | 85.1%（中文 prompt 触发） |
+| val_loss | 7.64 → **1.6842**（10000 步，全程无过拟合反弹） |
+| 英文非乱码率 | **92.8%**（语料词表口径，门槛 ≥ 60%） |
+| 中文字符占比 | **89.0%**（中文 prompt 触发） |
 模型同时学到了两种语言的统计规律：
 - **英文 prompt**（换行起）→ 莎士比亚风格英文
 - **中文 prompt**（`乾`/`初九`/`易曰` 起）→ 易经注疏风格文言
 ---
 ## 复现
-从头训练中英混合版（默认语料，带梯度检查）
+从头训练中英混合版（默认语料，带梯度检查）——产出 3000 步基线
 ```bash
 python3 train.py --steps 3000 --eval-interval 300 --save-interval 1500
+```
+从 3000 步基线续训到默认权重的 10000 步（3000 步存档在 `archive/`）
+```bash
+python3 long_train.py --load archive/gibbous-0.1-qian-3000step-original.npz \
+    --steps 10000 --out gibbous-0.1-qian.npz
 ```
 复现纯英文版（使用英文语料存档）
 ```bash
 python3 train.py --data data/input_en.txt --steps 6400 --eval-interval 400
-```
-续训
-```bash
-python3 train.py --steps 3000 --no-grad-check --load gibbous-0.1-qian.npz \
-    --lr 5e-4 --min-lr 5e-5 --warmup 0
 ```
 采样（默认双语展示；`--start 初九` 指定中文 prompt，`--eval` 计算非乱码率）
 ```bash
