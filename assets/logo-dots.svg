@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>几望 · Gibbous</title>
+  <defs>
+    <pattern id="gibbous-lit" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2.7" fill="#F0B45A"/>
+    </pattern>
+    <pattern id="gibbous-dark" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2.7" fill="#5A6491"/>
+    </pattern>
+  </defs>
+  <!-- 底盘：长夜 -->
+  <circle cx="100" cy="100" r="96" fill="#16182B"/>
+  <!-- 暗面点阵：先铺满整月 -->
+  <circle cx="100" cy="100" r="80" fill="url(#gibbous-dark)"/>
+  <!-- 亮面点阵：盖在亮区上，同相位所以正好盖住暗点 -->
+  <path d="M100 20 A80 80 0 0 1 100 180 A62 80 0 0 1 100 20 Z" fill="url(#gibbous-lit)"/>
+</svg>
