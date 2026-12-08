@@ -73,6 +73,8 @@ python3 grad_check.py             # 验证手推梯度的数值正确性
 > 对照实验的完整记录见 AUDIT.md 与 TRAINING.md 的 DeepSeek 组件小节。
 ---
 ## 项目结构
+
+```
 gibbous/
 ├── assets/logo-dots.svg     # 点阵凸月 logo
 ├── tokenizer.py             # 字符级分词器（v0.1 默认）
@@ -109,7 +111,10 @@ gibbous/
 ├── .gitignore               # 忽略缓存与 *.output（含本地笔记 notes/）
 ├── README.md                # 英文版（默认显示）
 └── README.zh-CN.md          # 中文版
+```
+
 ---
+
 ## 训练结果
 训练 10000 步（先 3000 步 + 续训 7000 步，中英混合语料，中文过采样 8 倍）。交叉熵 loss 从 **7.64** 降到 **1.68**（词表 2081，随机初始 ln(2081)≈7.64）。完整曲线与生成样本见 [TRAINING.md](TRAINING.md)。
 | 指标 | 值 |
