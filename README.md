@@ -19,12 +19,14 @@ A minimal GPT written from scratch in pure NumPy — no PyTorch, no autograd, no
 Python 3.8+ and numpy are all you need:
 
 ```bash
-pip install -r requirements.txt   # the only dependency: numpy
+pip install -r requirements.txt   # numpy (+ sentencepiece for the v0.2 BPE branch)
 python3 sample.py                 # load the bundled weights, generate EN + ZH samples
 python3 grad_check.py             # verify hand-derived gradients numerically
 ```
 
 `sample.py` loads `gibbous-0.1-qian.npz` by default (bundled — no training required).
+v0.2's memory branch needs `sentencepiece`:
+`python3 eval_chujing.py --model gibbous-0.2-jianlong.npz --bpe bpe6144`.
 Chinese prompt: `python3 sample.py --start 初九`; coherence check: `python3 sample.py --eval`.
 To train your own weights from scratch, see [Reproduce](#reproduce).
 
@@ -91,6 +93,44 @@ against central differences.
 
 ---
 
+## 0.2 · 见龙 (Jianlong): the token-granularity experiment
+
+v0.1 proved the thing runs. v0.2 asks where it actually breaks — and the answer is
+**token granularity, not parameter count**.
+
+Two variables changed independently: same corpus, same hyperparameters, same eval.
+
+| Weights | Params | Tokenizer | Chujing key→value | Chujing enumeration |
+|---|---:|---|---:|---:|
+| `gibbous-0.1-v10.npz` | 0.47M | char 2081 | 3/40 | 0/25 |
+| `gibbous-0.2-bpe-v3.npz` | 0.606M | BPE 6144 | 5/40 | 15/25 |
+| `gibbous-0.2-char144.npz` | 1.62M | char 2085 | 4/40 | 1/25 |
+| `gibbous-0.2-jianlong.npz` | 1.313M | BPE 6144 | **28/40** | **25/25** |
+
+The largest model (`char144`, 1.62M) scores worst. Scaling characters 3.4× buys almost
+nothing; switching to BPE at half that size buys everything.
+
+**Why:** a character-level model makes 2085 decisions per sentence and any single one can
+drop a character (`其言语敦` → `其言敦`, `有鸟将至` → `有将至`). BPE commits to a whole
+word-piece at once, so errors don't accumulate per character.
+
+**What it costs:** memorization and genre purity compete for the same parameters.
+At 3150 steps the model nails the Chujing table, but the share of Jing lines ending in a
+divination phrase falls from 76.7% (step 2000) to **58.3%**, and commentary connectives
+drop from 4.9 to 4.2. So the release ships two branches:
+
+| Branch | Weights | Strong at | Weak at |
+|---|---|---|---|
+| Memory | `gibbous-0.2-jianlong.npz` | 28/40 + 25/25 | genre purity 58.3% |
+| Generation | `gibbous-0.1-v10.npz` | 75.2% purity, 7.6 connectives | 3/40 + 0/25 |
+
+> Perplexity and exact recall are different objectives: the former rewards a smooth
+> distribution, the latter rewards discrete decisions. Same capacity, opposite needs.
+
+Full write-up: [SANYI.md](SANYI.md) §16 · release notes: [RELEASE_NOTES.md](RELEASE_NOTES.md).
+
+---
+
 ## Repository layout
 
 ```
@@ -98,7 +138,17 @@ gibbous/
 ├── assets/logo-dots.svg          # dotted gibbous logo
 ├── tokenizer.py                  # character-level tokenizer (v0.1 default)
 ├── bpe_tokenizer.py              # BPE subword tokenizer (v0.2 experiment)
-├── bpe_tokenizer.json            # trained BPE vocabulary (8000 tokens, bundled)
+├── bpe_tokenizer.json            # BPE vocabulary used by train_bpe.py
+├── data/bpe/bpe6144.model        # BPE vocabulary used by v0.2 (6144, sentencepiece)
+├── train_bpe_lm.py               # BPE LM training (v0.2 main entry)
+├── train_structured.py           # structured 4-genre training (char-level branch)
+├── eval_chujing.py               # Chujing key→value / enumeration probe (v0.2 gate)
+├── eval_memorization.py          # n-gram overlap / copying / diversity
+├── eval_semantics.py             # formal-logic sanity checks
+├── eval_understanding.py         # comprehension probe (QA-style)
+├── build_corpus_v8.py            # corpus builder (v1–v8 iterations kept in-tree)
+├── build_sanyi.py                # 三易 (Guicang / Lianshan) corpus builder
+├── tools/                        # one-off corpus fetchers
 ├── model.py                      # hand-written NumPy GPT (RMSNorm/RoPE/SwiGLU/attention)
 ├── train.py                      # training (AdamW + cosine + resume)
 ├── grad_check.py                 # standalone gradient check (gate: error < 1e-3)
@@ -118,12 +168,24 @@ gibbous/
 ├── data/input_baihua.txt         # Zhu Shenghao's Midsummer Night's Dream (28k ZH chars)
 ├── data/input_baihua_yijing.txt  # vernacular translation of Zhu Xi's commentary (9 hexagrams)
 ├── data/input_en_yijing.txt      # Legge's English I Ching (236k chars)
+├── data/corpus_en.txt            # v0.2 English corpus (1.14M chars)
+├── data/corpus_zh_jing_v8.txt    # v0.2 Zhouyi text (v8)
+├── data/corpus_zh_zhu_v8.txt     # v0.2 Zhu Xi commentary (v8)
+├── data/corpus_zh_san_v8.txt     # v0.2 三易 corpus (v8)
+├── data/sanyi/                   # Guicang / Lianshan source texts
 ├── gibbous-0.1-qian.npz          # default weights (0.47M, mixed EN/ZH)
 ├── gibbous-0.1-qian-en.npz       # English-only weights (0.21M, reference)
+├── gibbous-0.1-v10.npz           # generation branch (0.47M char, 75.2% purity)
+├── gibbous-0.2-jianlong.npz      # memory branch (1.313M BPE, 28/40 + 25/25)
+├── gibbous-0.2-bpe-v3.npz        # 0.606M BPE control
+├── gibbous-0.2-char144.npz       # 1.62M char-level control (worst — that is the point)
 ├── TRAINING.md                   # training logs, loss curves, samples
+├── TRAINING_STRUCTURED.md        # 4-genre structured training log
+├── CORPUS_V2.md / CORPUS_V5.md   # corpus design notes
 ├── GROWTH.md                     # "baby talk" growth record
 ├── CONTRIBUTING.md               # contribution guide
-├── RELEASE_NOTES.md              # v0.1 release notes
+├── RELEASE_NOTES.md              # v0.1 + v0.2 release notes
+├── SANYI.md                      # corpus construction log + the v0.2 experiment (§16)
 ├── AUDIT.md                      # release-gate verification report
 ├── PRIVACY.md                    # privacy risk analysis for the memory module
 ├── LICENSE                       # MIT
@@ -146,6 +208,16 @@ Chinese oversampled 8×. Cross-entropy fell from **7.64** to **1.68**
 | val_loss | 7.64 → **1.6842** (10,000 steps, no overfitting rebound) |
 | English non-gibberish rate | **92.8%** (corpus vocabulary; gate ≥ 60%) |
 | Chinese character share | **89.0%** (Chinese prompt) |
+
+v0.2 (BPE, 1.313M, 3150 steps) on the structured 4-genre corpus:
+
+| Metric | Value |
+|---|---:|
+| val_mix (4 genres) | 3.74–3.76 (BPE token level) |
+| Chujing key→value | **28/40** (70%) |
+| Chujing enumeration | **25/25** (100%) |
+| 8-gram overlap / copied / distinct | 47.8% / 16 / 98.5% (EN) · 0.0% / 0 / 99.8% (Jing) · 0.1% / 1 / 99.5% (Zhu) |
+| Jing divination-phrase rate | **58.3%** (down from 76.7% at step 2000) |
 
 The model learned the statistical patterns of both languages:
 
@@ -236,16 +308,16 @@ Version numbers follow the six lines of the Qian hexagram.
 
 | Version | Line | Text | Meaning |
 |---|---|---|---|
-| **0.1** | **潜** | Hidden dragon lies dormant | **← here** |
-| 0.2 | 见 | Dragon appears in the field | First usable release |
+| 0.1 | 潜 | Hidden dragon lies dormant | From-scratch baseline |
+| **0.2** | **见龙** | Dragon appears in the field | **← here** — token-granularity experiment |
 | 0.3 | 惕 | Toil all day | Engineering polish, safety alignment |
 | 0.4–0.8 | *渊* | Leaping in the abyss | Internal codenames; numbers only externally |
 | 0.9 | 跃 | Leaping | Threshold before a capability jump |
 | 1.0 | 飞 | Flying dragon in heaven | Major release |
 | — | ~~亢~~ | Overreaching dragon | **Never released** |
 
-> **"潜" is not modesty, it is accuracy: 0.47M parameters + character-level tokenization
-> means it genuinely cannot be used yet.**
+> **"潜" was not modesty, it was accuracy. 0.2 named the real wall: token
+> granularity, not parameter count.**
 >
 > **The "亢" slot stays empty. The full moon is not on the roadmap.**
 
@@ -254,6 +326,8 @@ Version numbers follow the six lines of the Qian hexagram.
 ## Limitations
 
 - **0.47M parameters, 64-dim embeddings, 4 layers** — only shallow character-level statistics.
+- **v0.2: 1.313M BPE** — better at recall, but memorization and genre purity compete for the same parameters.
+- v0.2 genre purity is **worse** than v0.1 (58.3% vs 75.2% divination rate) — that is why two branches ship.
 - Output is "Shakespeare-flavored gibberish" and "commentary-style classical pastiche", not fluent language.
 - Chinese requires a Chinese prompt (newline defaults to English); output is classical, not modern Chinese.
 - Character-level tokenization cannot understand words.
@@ -265,11 +339,11 @@ Version numbers follow the six lines of the Qian hexagram.
 
 In order; each step visibly improves generation quality:
 
-1. Deeper layers / larger embeddings
-2. **BPE subword tokenization** instead of characters ← biggest gain
-3. Longer context
-4. More training data
-5. A GPU, to push parameters past 10M
+1. **Split memory from generation** — conditional routing or dual heads (0.3 target)
+2. Longer context (128 → 512)
+3. More training data
+4. A GPU, to push parameters past 10M
+5. Deeper layers / larger embeddings
 
 ---
 
@@ -285,7 +359,7 @@ In order; each step visibly improves generation quality:
 
 Want to move Gibbous forward? See [CONTRIBUTING.md](CONTRIBUTING.md).
 Code review, gradient-check cases, reproducibility fixes, and the experiments listed
-under "Next" are especially welcome — above all **BPE subword tokenization**.
+under "Next" are especially welcome — above all **splitting memory from generation**.
 The project is "from scratch" by design: pure NumPy, hand-derived gradients, no autodiff framework.
 
 ## License

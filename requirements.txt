@@ -1,1 +1,3 @@
 numpy>=1.20,<3
+# v0.2 BPE 分支（train_bpe_lm.py / eval_chujing.py --bpe）额外需要
+sentencepiece>=0.1.99

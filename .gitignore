@@ -47,3 +47,25 @@ notes/
 .idea/
 .DS_Store
 *.swp
+
+# ---- v0.2 发布清理 ----
+# 中间权重：正式产物只有 jianlong（记忆）/ bpe-v3（对照）/ char144（对照）
+gibbous-0.1-qian-v2.npz
+gibbous-0.1-v[2-9].npz
+gibbous-0.1-v8b.npz
+gibbous-0.1-structured*.npz
+gibbous-0.2-bpe-proto.npz
+gibbous-0.2-bpe-v2.npz
+
+# 中间语料版本（成品见 *_v8.txt）
+data/corpus_zh_jing_v[2-7].txt
+data/corpus_zh_zhu_v[2-7].txt
+data/corpus_meta_v2.json
+
+# BPE 训练用拼接语料（8.7MB，可由 build_corpus_v8.py + data/bpe/*.model 重建）
+data/bpe/bpe_corpus.txt
+
+# 抓取原始数据（体积大，成品见 data/*.txt 与 data/sanyi/）
+data/raw_zdic/
+data/raw_shidian/
+data/raw_sanyi/
