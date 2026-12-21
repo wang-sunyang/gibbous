@@ -174,6 +174,7 @@ gibbous/
 ├── data/sanyi/                   # Guicang / Lianshan source texts
 ├── gibbous-0.1-qian.npz          # default weights (0.47M, mixed EN/ZH)
 ├── gibbous-0.1-qian-en.npz       # English-only weights (0.21M, reference)
+├── gibbous-0.1-qian-v2.npz       # qian + 3000 steps continuation (0.47M)
 ├── gibbous-0.1-v10.npz           # generation branch (0.47M char, 75.2% purity)
 ├── gibbous-0.2-jianlong.npz      # memory branch (1.313M BPE, 28/40 + 25/25)
 ├── gibbous-0.2-bpe-v3.npz        # 0.606M BPE control
@@ -182,6 +183,7 @@ gibbous/
 ├── TRAINING_STRUCTURED.md        # 4-genre structured training log
 ├── CORPUS_V2.md / CORPUS_V5.md   # corpus design notes
 ├── GROWTH.md                     # "baby talk" growth record
+├── HISTORY.md                    # fossil layers: what the early files were for
 ├── CONTRIBUTING.md               # contribution guide
 ├── RELEASE_NOTES.md              # v0.1 + v0.2 release notes
 ├── SANYI.md                      # corpus construction log + the v0.2 experiment (§16)
@@ -200,7 +202,7 @@ Release checks always count git tree blobs, under one fixed convention:
 | Scope | Count | Note |
 |---|---:|---|
 | All blobs | **89** | `git/trees/{sha}?recursive=1`, `truncated=false` |
-| ├ repo root | 51 | scripts, docs, 6 `.npz` weights, `.gitignore` |
+| ├ repo root | 51 | scripts, docs, 7 `.npz` weights, `.gitignore` |
 | ├ `assets/` | 1 | `logo-dots.svg` |
 | ├ `data/bpe/` | 2 | `bpe6144.model` + `bpe6144.vocab` |
 | └ **core subtotal** | **54** | sum of the three above |

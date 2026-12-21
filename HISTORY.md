@@ -1,13 +1,3 @@
----
-AIGC:
-    Label: "1"
-    ContentProducer: 001191110102MACQD9K64018705
-    ProduceID: 3814623533872972_0-drive/254955523216080661/gibbous/HISTORY.md
-    ReservedCode1: ""
-    ContentPropagator: 001191110102MACQD9K64028705
-    PropagateID: 1009796962063449#1797346109671
-    ReservedCode2: ""
----
 # 历史遗留文件 / Fossil layers
 
 > These files are kept on purpose. They mark the stages this project actually went through.
@@ -92,7 +82,3 @@ data/bpe/bpe6144.model
 ```
 
 其余都可以忽略，但不必删除。
-
----
-
-> 本内容由 Coze AI 生成，请遵循相关法律法规及《人工智能生成合成内容标识办法》使用与传播。

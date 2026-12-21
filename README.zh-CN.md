@@ -146,6 +146,7 @@ gibbous/
 ├── data/sanyi/              # 归藏 / 连山 原始文本
 ├── gibbous-0.1-qian.npz     # 训练产物（0.47M，中英混合，默认加载）
 ├── gibbous-0.1-qian-en.npz  # 英文版权重存档（0.21M，供对照）
+├── gibbous-0.1-qian-v2.npz  # 从 qian 续训 3000 步（0.47M）
 ├── gibbous-0.1-v10.npz      # 生成分支（0.47M 字符级，体裁纯度 75.2%）
 ├── gibbous-0.2-jianlong.npz # 记忆分支（1.313M BPE，28/40 + 25/25）
 ├── gibbous-0.2-bpe-v3.npz   # 0.606M BPE 对照
@@ -154,6 +155,7 @@ gibbous/
 ├── TRAINING_STRUCTURED.md   # 四体裁结构化训练记录
 ├── CORPUS_V2.md / CORPUS_V5.md  # 语料设计说明
 ├── GROWTH.md                # 牙牙学语成长记（每 500 步的采样演进）
+├── HISTORY.md               # 历史遗留文件说明（v0.1 起点权重、原始语料、手写 BPE）
 ├── CONTRIBUTING.md          # 贡献指南
 ├── RELEASE_NOTES.md         # v0.1 + v0.2 发版说明
 ├── SANYI.md                 # 语料构建记录 + v0.2 双变量实验（第十六节）
@@ -172,7 +174,7 @@ gibbous/
 | 范围 | 数量 | 说明 |
 |---|---:|---|
 | 全量 blob | **89** | `git/trees/{sha}?recursive=1`，`truncated=false` |
-| ├ 根目录 | 51 | 脚本、文档、6 份 `.npz` 权重、`.gitignore` |
+| ├ 根目录 | 51 | 脚本、文档、7 份 `.npz` 权重、`.gitignore` |
 | ├ `assets/` | 1 | `logo-dots.svg` |
 | ├ `data/bpe/` | 2 | `bpe6144.model` + `bpe6144.vocab` |
 | └ **核心文件小计** | **54** | 以上三项之和 |
