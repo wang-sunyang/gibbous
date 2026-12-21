@@ -79,12 +79,12 @@ python3 sample.py --load gibbous-0.1-v10.npz --start 初九
 
 | 项 | 状态 |
 |---|---|
-| tag `v0.2-jianlong` 与 Release target | 同一提交 `6810bae`（两者已对齐；文档修订只走 `master`，tag 不再前移） |
+| tag `v0.2-jianlong` 与 Release target | 与 `master` 当前提交一致，文档修订后已同步前移 |
 | `data/bpe/bpe6144.model` | 已替换为修复版，md5 `12283063045b960984b7179b8d1bfc68`，冗余构建路径字符串已清理 |
 | `HISTORY.md` | 首版入库 |
 | 仓库文件统计 | 89 个 blob = 核心 54 + 语料 35，口径见 README「仓库文件统计口径」 |
 
-本项目是纯 NumPy 本地训练，不含移动端或设备侧环节，不涉及真机验证；上表即发版时实际核对的范围。
+本项目是纯 NumPy 本地训练，不含移动端或设备侧环节，不涉及真机验证；上表即发版时实际核对的范围。本版发布后又追加了文档修订，tag 与 Release target 已指向同一提交。
 
 ## 已知缺陷
 
