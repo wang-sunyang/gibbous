@@ -120,7 +120,6 @@ gibbous/
 ├── eval_understanding.py    # 理解力探针（问答式）
 ├── build_corpus_v8.py       # 语料构建（v1–v8 迭代保留）
 ├── build_sanyi.py           # 三易（归藏/连山）语料构建
-├── tools/                   # 一次性语料抓取脚本
 ├── model.py                 # 纯 NumPy 手写 GPT（RMSNorm/RoPE/SwiGLU/attention 全手写）
 ├── train.py                 # 训练脚本（AdamW + cosine 衰减 + 断点续训）
 ├── grad_check.py            # 独立梯度检查（发版门槛：误差 < 1e-3）
@@ -165,6 +164,23 @@ gibbous/
 ├── README.md                # 英文版（默认显示）
 └── README.zh-CN.md          # 中文版
 ```
+
+### 仓库文件统计口径
+
+发版核对统一按 git tree 的 blob 数算，口径固定，避免下次对不上：
+
+| 范围 | 数量 | 说明 |
+|---|---:|---|
+| 全量 blob | **89** | `git/trees/{sha}?recursive=1`，`truncated=false` |
+| ├ 根目录 | 51 | 脚本、文档、6 份 `.npz` 权重、`.gitignore` |
+| ├ `assets/` | 1 | `logo-dots.svg` |
+| ├ `data/bpe/` | 2 | `bpe6144.model` + `bpe6144.vocab` |
+| └ **核心文件小计** | **54** | 以上三项之和 |
+| 语料另计 | 35 | `data/sanyi/` 23 + `data/corpus_raw/` 3 + `data/*.txt` 9 |
+| **合计** | **89** | 核心 54 + 语料 35 |
+
+> AUDIT.md 里 v0.1 时期写的 14 / 18 / 20 是「代码与文档脚本数」旧口径，
+> 不含 `data/` 语料、`assets/` 与权重，不能和 89 直接比。对外报文件数一律用本表口径。
 
 ---
 

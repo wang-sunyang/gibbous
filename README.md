@@ -148,7 +148,6 @@ gibbous/
 ├── eval_understanding.py         # comprehension probe (QA-style)
 ├── build_corpus_v8.py            # corpus builder (v1–v8 iterations kept in-tree)
 ├── build_sanyi.py                # 三易 (Guicang / Lianshan) corpus builder
-├── tools/                        # one-off corpus fetchers
 ├── model.py                      # hand-written NumPy GPT (RMSNorm/RoPE/SwiGLU/attention)
 ├── train.py                      # training (AdamW + cosine + resume)
 ├── grad_check.py                 # standalone gradient check (gate: error < 1e-3)
@@ -193,6 +192,24 @@ gibbous/
 ├── README.md                     # this file (English)
 └── README.zh-CN.md               # Chinese version
 ```
+
+### File-count convention
+
+Release checks always count git tree blobs, under one fixed convention:
+
+| Scope | Count | Note |
+|---|---:|---|
+| All blobs | **89** | `git/trees/{sha}?recursive=1`, `truncated=false` |
+| ├ repo root | 51 | scripts, docs, 6 `.npz` weights, `.gitignore` |
+| ├ `assets/` | 1 | `logo-dots.svg` |
+| ├ `data/bpe/` | 2 | `bpe6144.model` + `bpe6144.vocab` |
+| └ **core subtotal** | **54** | sum of the three above |
+| corpora, counted apart | 35 | `data/sanyi/` 23 + `data/corpus_raw/` 3 + `data/*.txt` 9 |
+| **total** | **89** | core 54 + corpora 35 |
+
+> The 14 / 18 / 20 figures in AUDIT.md are the older "code and doc scripts" scope
+> and exclude `data/`, `assets/` and weights — not comparable with 89.
+> Use the table above whenever a file count is quoted.
 
 ---
 
